@@ -10,15 +10,15 @@ This project investigates the reliability of feature attribution methods for exp
 
 Although causal machine learning models can estimate conditional average treatment effects (CATE), accurate treatment effect estimation does not necessarily mean that a model correctly identifies the covariates responsible for treatment effect heterogeneity.
 
-This dissertation extends the predictive-versus-prognostic attribution benchmarking framework proposed by [Crabbe et al.](https://arxiv.org/abs/2206.08363) to two tree-based causal estimators: **Causal Forest (CF)** and **Bayesian Causal Forest (BCF)**.
+This dissertation extends the predictive-versus-prognostic attribution benchmarking framework proposed by Crabbe et al. to two tree-based causal estimators: Causal Forest (CF) and Bayesian Causal Forest (BCF).
 
-Using a semi-synthetic experimental framework based on real covariates from the **Linked Births and Infant Deaths Database (LBIDD)**, the project evaluates explanation fidelity against known ground truth while independently assessing treatment effect estimation accuracy.
+Using a semi-synthetic experimental framework based on real covariates from the Linked Births and Infant Deaths Database (LBIDD), the project evaluates explanation fidelity against known ground truth while independently assessing treatment effect estimation accuracy.
 
 ## Research Question
 
 How reliable are feature attribution methods for explaining heterogeneous treatment effect estimates produced by tree-based causal estimators, and under what conditions does this reliability break down?
 
-### Research Objectives
+## Research Objectives
 
 - Evaluate whether feature attribution methods recover the true covariates responsible for treatment effect heterogeneity.
 - Investigate how explanation fidelity changes with predictive signal strength.
@@ -33,6 +33,8 @@ How reliable are feature attribution methods for explaining heterogeneous treatm
 
 The study uses real covariates from LBIDD to construct a semi-synthetic dataset. Treatment assignments and potential outcomes are generated synthetically, allowing the true predictive and prognostic covariates to be identified.
 
+The original LBIDD dataset can be found [here](https://github.com/IBM-HRL-MLHLS/IBM-Causal-Inference-Benchmarking-Framework/blob/master/data/LBIDD/x.csv).
+
 The experimental design varies:
 
 - **Predictive signal strength:** Weak, moderate, and strong treatment effect heterogeneity.
@@ -43,12 +45,12 @@ This framework allows explanation methods to be evaluated against known ground t
 
 ### Models and Explanation Methods
 
-| Model | Implementation | Explanation method |
+| Model | Implementation | Explanation Method |
 |---|---|---|
 | Causal Forest (CF) | Python, EconML | Built-in feature importance and SHAP |
-| Bayesian Causal Forest (BCF) | R, `bcf` | Permutation feature importance |
+| Bayesian Causal Forest (BCF) | R, bcf | Permutation feature importance |
 
-### Evaluation Metrics
+## Evaluation Metrics
 
 **Precision in Estimation of Heterogeneous Effect (PEHE)**
 
@@ -79,7 +81,7 @@ These findings highlight the importance of evaluating explanation fidelity indep
 ## Technologies
 
 - **Python** — Causal Forest implementation and data preprocessing.
-- **EconML** — Causal Forest estimation using `CausalForestDML`.
+- **EconML** — Causal Forest estimation using CausalForestDML.
 - **SHAP** — Post-hoc feature attribution.
 - **R** — Bayesian Causal Forest implementation.
 - **bcf** — Bayesian Causal Forest estimation.
@@ -91,29 +93,27 @@ These findings highlight the importance of evaluating explanation fidelity indep
 
 ```text
 dissertation-project/
-├── data/               # Processed covariates or data access instructions
-├── notebooks/          # Exploratory analysis, if included
-├── src/                # Python source code
-├── R/                  # Bayesian Causal Forest implementation
-├── results/             # Experimental outputs and figures
-├── requirements.txt    # Python dependencies
-└── README.md            # Project documentation
+├── data/
+│   └── lbidd_covariates_clean.csv
+├── notebooks/
+│   └── causal_forest.ipynb
+├── R/
+│   └── bcf.R
+├── requirements.txt
+└── README.md
 ```
-
 
 ## Reproducibility
 
 The experiments use a shared, cleaned covariate matrix for the Python and R implementations. Experimental runs vary the selected predictive and prognostic covariates, treatment assignments, outcome noise, and train-test splits across random seeds.
 
-For reproducibility, the repository should document the required software versions, dependencies, data preparation steps, and experiment-specific configurations.
+For reproducibility, the repository documents the required software dependencies, data preparation steps, and experiment-specific configurations.
 
-Where data cannot be redistributed, include instructions explaining how to obtain or prepare the required covariates.
-
+Where the original dataset is not included in the repository, a link to the dataset is provided above.
 
 ## References
 
-- Crabbe et al. — [Predictive-versus-prognostic attribution benchmarking framework (arXiv)](https://arxiv.org/abs/2206.08363)
-- [EconML documentation](https://www.pywhy.org/EconML/)
-- [Bayesian Causal Forest (`bcf`) package](https://cran.r-project.org/package=bcf)
-- [SHAP documentation](https://shap.readthedocs.io/)
-
+- Crabbe et al. — Predictive-versus-prognostic attribution benchmarking framework ([arXiv](https://arxiv.org/)).
+- [EconML documentation](https://econml.azurewebsites.net/).
+- [Bayesian Causal Forest (bcf) package](https://github.com/jgkornas/bcf).
+- [SHAP documentation](https://shap.readthedocs.io/).
